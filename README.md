@@ -134,6 +134,9 @@ home-manager build --flake .#jmp  # or .#work
 - `flake.nix` defines the `jmp` and `work` Home Manager outputs.
 - `modules/` contains shared configuration used by both accounts.
 - `nvim/` contains the shared LazyVim starter configuration.
+- `packages/codex.nix` pins the official Apple Silicon Codex CLI for `work`.
+  To upgrade it, update the version and archive hash together. This pin is
+  independent of `nix flake update`.
 - `profiles/` contains account-specific packages, Git settings, paths, and zsh
   startup snippets.
 

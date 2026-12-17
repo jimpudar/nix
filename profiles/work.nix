@@ -13,6 +13,7 @@
     azure-cli
     azurite
     binutils
+    (callPackage ../packages/codex.nix { })
     colima
     coreutils-prefixed
     d2
