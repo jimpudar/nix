@@ -12,9 +12,13 @@
   outputs = { nixpkgs, home-manager, ... }:
     let
       system = "aarch64-darwin";
-      pkgs = nixpkgs.legacyPackages.${system};
-      mkHome = { username, homeDirectory, modules ? [ ] }:
-        home-manager.lib.homeManagerConfiguration {
+      mkHome = { username, homeDirectory, modules ? [ ], allowUnfree ? false }:
+        let
+          pkgs = import nixpkgs {
+            inherit system;
+            config.allowUnfree = allowUnfree;
+          };
+        in home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
           modules = [
             {
@@ -35,6 +39,7 @@
         jmp = mkHome {
           username = "jmp";
           homeDirectory = "/Users/jmp";
+          allowUnfree = true;
           modules = [ ./profiles/jmp.nix ];
         };
 

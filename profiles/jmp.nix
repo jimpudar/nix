@@ -9,6 +9,7 @@
     moreutils
     nmap
     gh
+    ffmpeg
 
     yt-dlp
 
@@ -16,6 +17,8 @@
     nodejs
     lima
     opentofu
+    terraform
+    awscli2
 
     cmake
     dfu-util
