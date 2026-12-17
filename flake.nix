@@ -2,9 +2,9 @@
   description = "Home Manager environments for my macOS accounts";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -20,7 +20,7 @@
             {
               home.username = username;
               home.homeDirectory = homeDirectory;
-              home.stateVersion = "26.05";
+              home.stateVersion = "26.11";
             }
             ./modules/common.nix
             ./modules/git.nix

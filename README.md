@@ -63,13 +63,13 @@ exists.
    macOS account you are setting up:
 
    ```sh
-   nix run github:nix-community/home-manager/release-26.05 -- switch --flake ~/.config/nix#jmp
+   nix run github:nix-community/home-manager/release-26.11 -- switch --flake ~/.config/nix#jmp
    ```
 
    Or for the work account:
 
    ```sh
-   nix run github:nix-community/home-manager/release-26.05 -- switch --flake ~/.config/nix#work
+   nix run github:nix-community/home-manager/release-26.11 -- switch --flake ~/.config/nix#work
    ```
 
    When this finishes, open a new terminal so the newly managed shell
@@ -140,8 +140,11 @@ home-manager build --flake .#jmp  # or .#work
 ## Notes
 
 - This flake is currently pinned to `aarch64-darwin`.
-- Nixpkgs, Home Manager, and `home.stateVersion` are currently aligned on
-  `26.05`.
+- Nixpkgs and Home Manager track the `26.11` release. Both profiles use
+  `home.stateVersion = "26.11"`.
+- Home Manager 26.11 manages `~/.zprofile`. If you have an unmanaged
+  `~/.zprofile`, move any login commands you need into `programs.zsh.profileExtra`
+  in your profile and back up the file before switching.
 - Home Manager configures Ghostty, but it does not install the macOS
   application bundle here because `programs.ghostty.package = null`.
 - Home Manager installs Neovim. Do not install Neovim manually on a fresh

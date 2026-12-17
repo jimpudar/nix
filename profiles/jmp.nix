@@ -28,6 +28,10 @@
     "$HOME/.local/bin"
   ];
 
+  programs.zsh.profileExtra = ''
+    export PATH="$PATH:$HOME/Library/Application Support/JetBrains/Toolbox/scripts"
+  '';
+
   programs.git.settings = {
     user = {
       name = "Jim Pudar";
